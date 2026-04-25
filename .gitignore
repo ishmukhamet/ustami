@@ -1,0 +1,10 @@
+/target/
+/.ustami-state/
+.DS_Store
+*.log
+*.wav
+*.m4a
+*.mp3
+.env
+.env.*
+!.env.example

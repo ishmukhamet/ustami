@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(git rev-parse --show-toplevel)"
+zero_sha="0000000000000000000000000000000000000000"
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  case "$remote_ref" in
+    refs/tags/v*.*.*) ;;
+    *) continue ;;
+  esac
+
+  if [ "$local_sha" = "$zero_sha" ]; then
+    continue
+  fi
+
+  tag="${remote_ref#refs/tags/}"
+  commit="$(git rev-parse "${local_sha}^{commit}")"
+  "$repo_root/scripts/check-release-tag-version.sh" "$tag" "$commit"
+done

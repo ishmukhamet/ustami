@@ -1,0 +1,2 @@
+{"id":"filler-removed","profile":"coding","input":"ээ ну в общем попроси кодекс проверить ошибку","expected_contains":["Codex"],"forbid_contains":["ээ","ну","в общем"]}
+{"id":"no-trailing-newline-visible","profile":"coding","input":"попроси кодекс проверить редис","expected_contains":["Codex","Redis"],"forbid_contains":["\n"]}
